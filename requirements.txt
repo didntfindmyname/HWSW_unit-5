@@ -1,0 +1,17 @@
+# ── Root requirements (for quick local setup) ────────────────────────
+# Install everything with:  pip install -r requirements.txt
+
+# Backend
+fastapi==0.115.0
+uvicorn==0.30.6
+scikit-learn==1.5.2
+joblib==1.4.2
+numpy==1.26.4
+pydantic==2.9.2
+
+# Frontend
+streamlit==1.38.0
+requests==2.32.3
+
+# Model training (also uses scikit-learn, joblib, numpy above)
+pandas==2.2.3

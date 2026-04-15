@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────────────
+# Dockerfile — FastAPI Backend
+# ─────────────────────────────────────────────────────────────────────
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install backend deps
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt
+
+# Copy backend code + trained model
+COPY backend/ ./backend/
+COPY model/model.pkl ./model/model.pkl
+
+# Set model path env var
+ENV MODEL_PATH=/app/model/model.pkl
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8000"]
